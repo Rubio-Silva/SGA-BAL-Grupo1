@@ -37,7 +37,6 @@ O **SGA-BAL** é um módulo de **Estoque Local** feito para ser implantado dentr
 | [`documentacao/ERS_SGA-BAL_Final.docx`](documentacao/ERS_SGA-BAL_Final.docx) | Mesma ERS em formato Word (editável) |
 | [`codigo-fonte/`](codigo-fonte/) | Códigos-fonte do sistema: `backend/` (API Node.js), `frontend/` (React), `database/` (script MySQL) e um README com o passo a passo para executar |
 | [`video/SGA-BAL_Demonstracao.mp4`](video/SGA-BAL_Demonstracao.mp4) | Vídeo de demonstração do sistema (9 min) |
-| [`video/Roteiro_Video_SGA-BAL.pdf`](video/Roteiro_Video_SGA-BAL.pdf) | Roteiro usado na gravação do vídeo |
 | [`declaracao/`](declaracao/) | Declaração de finalização do projeto, assinada e carimbada pela instituição |
 | [`fotos-entrega/`](fotos-entrega/) | Fotos da entrega do projeto à Biblioteca Aureliano Leite |
 
