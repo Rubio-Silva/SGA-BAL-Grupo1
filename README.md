@@ -1,10 +1,9 @@
 # SGA-BAL – Sistema de Gestão de Solicitações de Almoxarifado
 
-**Unoeste EAD – Bacharelado em Engenharia de Software**
-**Disciplina:** Prática em Engenharia de Software I
-**Professora:** Aglaê Pereira Zaupa
-**Instituição atendida:** Biblioteca Aureliano Leite – Rua Otto Shubart, 196 – Parque São Lucas – São Paulo/SP – CEP 03238-030
-
+- **Unoeste EAD – Bacharelado em Engenharia de Software**
+- **Disciplina:** Prática em Engenharia de Software I
+- **Professora:** Aglaê Pereira Zaupa
+- **Instituição atendida:** Biblioteca Aureliano Leite – Rua Otto Shubart, 196 – Parque São Lucas – São Paulo/SP – CEP 03238-030
 ---
 
 ## Grupo 1
