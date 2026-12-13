@@ -187,6 +187,16 @@ r.post('/pedidos/:id/baixa', rota(async (req, res) => {
   if (!nomeRec || !nomeEnt) throw new ErroHttp(400, 'Informe o nome de quem recebeu e o nome do entregador.');
   if (nomeRec.length > 150 || nomeEnt.length > 150) throw new ErroHttp(400, 'Os nomes devem ter até 150 caracteres.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(b.data_entrega || '') || !/^\d{2}:\d{2}$/.test(b.hora_entrega || '')) throw new ErroHttp(400, 'Informe a data e o horário da entrega.');
+  // A entrega não pode ser registrada no futuro nem antes de o pedido sair para entrega
+  const informado = `${b.data_entrega} ${b.hora_entrega}`;
+  const d = new Date(); const dd = (n) => String(n).padStart(2, '0');
+  const agora = `${d.getFullYear()}-${dd(d.getMonth() + 1)}-${dd(d.getDate())} ${dd(d.getHours())}:${dd(d.getMinutes())}`;
+  if (informado > agora) throw new ErroHttp(400, 'A data e o horário da entrega não podem ser posteriores ao momento do registro. Informe quando a entrega realmente aconteceu.');
+  const saida = (p.linha_do_tempo || []).find((h) => h.status_novo === 'PEDIDO_A_CAMINHO');
+  if (saida) {
+    const s = String(saida.data_hora).replace('T', ' ').slice(0, 16);
+    if (informado < s) throw new ErroHttp(400, `A entrega não pode ser anterior à saída do pedido para entrega (${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)} ${s.slice(11, 16)}).`);
+  }
   if (String(b.codigo_pedido || '').trim().toUpperCase() !== String(p.codigo_pedido).toUpperCase()) throw new ErroHttp(400, 'O código do pedido informado não confere com este pedido.');
   const recebidas = Object.fromEntries((b.itens || []).map((i) => [Number(i.id_item), Number(i.qtd_recebida)]));
   const aFornecer = p.itens.filter((i) => i.qtd_a_fornecer > 0);
