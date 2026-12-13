@@ -388,6 +388,9 @@ function Baixa({ pedido, onConfirmar, erroServidor }) {
   const [qtd, setQtd] = useState(Object.fromEntries(aFornecer.map((i) => [i.id_item, String(i.qtd_a_fornecer)])));
   const [enviando, setEnviando] = useState(false);
   const [falta, setFalta] = useState('');
+  // Momento em que o pedido saiu para entrega ("Pedido a caminho"): a entrega não pode ser anterior
+  const hSaida = (pedido.linha_do_tempo || []).find((h) => h.status_novo === 'PEDIDO_A_CAMINHO');
+  const saidaEntrega = hSaida ? String(hSaida.data_hora).replace('T', ' ').slice(0, 16) : '';
   const set = (k) => (e) => setB({ ...b, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
   async function confirmar(e) {
@@ -402,6 +405,11 @@ function Baixa({ pedido, onConfirmar, erroServidor }) {
     if (!b.nome_entregador.trim()) faltam.push('nome do entregador');
     if (!b.data_entrega || !b.hora_entrega) faltam.push('data e horário da entrega');
     if (aFornecer.some((i) => qtd[i.id_item] === '')) faltam.push('quantidade recebida de todos os itens');
+    if (b.data_entrega && b.hora_entrega) {
+      const informado = `${b.data_entrega} ${b.hora_entrega}`;
+      if (informado > `${hoje()} ${agoraHora()}`) { setFalta('A data e o horário da entrega não podem ser posteriores a agora. Informe quando a entrega realmente aconteceu.'); return; }
+      if (saidaEntrega && informado < saidaEntrega) { setFalta(`A entrega não pode ser anterior à saída do pedido para entrega (${saidaEntrega.slice(8, 10)}/${saidaEntrega.slice(5, 7)}/${saidaEntrega.slice(0, 4)} ${saidaEntrega.slice(11, 16)}).`); return; }
+    }
     if (b.possui_problema && !b.relato_problema.trim()) faltam.push('descrição do problema');
     if (faltam.length) { setFalta(`Preencha: ${faltam.join(', ')}.`); return; }
     setFalta('');
@@ -420,7 +428,7 @@ function Baixa({ pedido, onConfirmar, erroServidor }) {
         <div><label>Nome do entregador</label><input className="in" value={b.nome_entregador} onChange={set('nome_entregador')} /></div>
       </div>
       <div className="linha">
-        <div><label>Data da entrega</label><input className="in" type="date" value={b.data_entrega} onChange={set('data_entrega')} /></div>
+        <div><label>Data da entrega</label><input className="in" type="date" value={b.data_entrega} min={saidaEntrega ? saidaEntrega.slice(0, 10) : undefined} max={hoje()} onChange={set('data_entrega')} /></div>
         <div><label>Horário</label><input className="in" type="time" value={b.hora_entrega} onChange={set('hora_entrega')} /></div>
       </div>
       <label>Conferência dos itens</label>
